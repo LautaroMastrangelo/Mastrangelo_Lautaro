@@ -12,6 +12,7 @@ Este informe se concentra en las preguntas 3 y 6: por qué la red 2-2-1 con ReLU
 Si tienen que quedarse con una sola idea, es esta:
 
 > ReLU no falla porque “sea lineal”, sino porque puede dejar neuronas muertas y, con solo dos neuronas ocultas, la red se queda sin las dos fronteras que XOR necesita. Tanh evita ese problema porque su gradiente no se anula, pero tampoco es infalible: puede saturarse y aprender más lento.
+
 [**NOTA de Joaquin**: Esto es lo correcto y lo que intenté expresar en clase. Es super importante. Mi explicación de que la red con ReLU no puede representar el XOR es incorrecta, no solo por que ReLU no es lineal (es lineal a trozos), si no que ReLU **si** puede representar el XOR con dos neuronas (eligiendo bien dos rectas, el XOR es separable) y el motivo por el que a veces falla es por que alguna de las neuronas se muere o por que el entrenamiento se estanca en un mínimo local. En el primer caso, no hay solución más que reiniciar los pesos y probar nuevamente. En el segundo, se puede cambiar el learning rate y seguir entrenando.]
 
 El consenso de la clase es amplio en el mecanismo. Las diferencias aparecen en la **precisión de la explicación** y en la **evidencia experimental**, no en la conclusión.
